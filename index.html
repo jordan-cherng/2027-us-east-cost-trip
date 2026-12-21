@@ -473,14 +473,18 @@
     <div class="flight-item">
       <h4>去程：台北 (TPE) ➔ 舊金山 (SFO) ➔ 紐約 (EWR)</h4>
       <p><strong>航班：</strong>UA872 / UA1909</p>
-      <p><strong>時間：</strong>2027/01/27 11:10 ➔ 01/27 18:33 (SFO 轉機 3h 25m)</p>
-      <p><strong>航程：</strong>總時長約 19h 23m ｜ 聯合航空 (UA)</p>
+      <p><strong>時間：</strong>2027/01/27 11:10 ➔ 01/27 18:29 (SFO 轉機 3h 20m)</p>
+      <p><strong>航程：</strong>總時長約 20h 19m ｜ 聯合航空 (UA)</p>
     </div>
     <div class="flight-item">
-      <h4>回程：邁阿密 (MIA) ➔ 舊金山 (SFO) ➔ 台北 (TPE)</h4>
-      <p><strong>航班：</strong>UA2300 / UA853</p>
-      <p><strong>時間：</strong>2027/02/07 16:37 ➔ 02/09 05:45+2 (SFO 轉機 2h 58m)</p>
-      <p><strong>航程：</strong>總時長約 25h 08m ｜ 抵達台北：02/09 清晨</p>
+      <h4>回程：邁阿密 (MIA) ➔ 舊金山 (SFO 過夜) ➔ 台北 (TPE)</h4>
+      <p><strong>航班：</strong>UA2300 / UA871（航變更新）</p>
+      <p><strong>時間：</strong>2027/02/07 16:37 ➔ 02/09 19:50+2 (SFO 過夜轉機 17h 26m)</p>
+      <p><strong>航程：</strong>總時長約 38h 13m ｜ 02/08 13:35 SFO 起飛 ➔ 02/09 晚間抵台</p>
+    </div>
+    <div class="flight-item" style="grid-column: 1 / -1; border-top: 1px solid var(--card-border); padding-top: 0.8rem; font-size: 0.92rem;">
+      <p><strong>境內直飛：</strong>UA1739｜2027/01/31 (日) 10:08 紐約 (EWR) ➔ 13:13 奧蘭多 (MCO)（飛行 3h 05m）</p>
+      <p style="color: #C53030; margin-top: 0.25rem;"><strong>⚠️ 航變提醒：</strong>原 02/07 晚間 UA853 已改為 <strong>02/08 13:35 UA871</strong>，02/07 20:09 抵達 SFO 後需安排舊金山機場周邊住宿過夜，返台改為 02/09 19:50 抵達。</p>
     </div>
   </div>
 
@@ -636,7 +640,7 @@
     { name: "邁阿密海灘 (South Beach)", lat: 25.7617, lng: -80.1918, icon: "🏖️", region: "miami", color: "#0D9488", tag: "Day 8 海濱度假", desc: "裝飾藝術歷史區 (Art Deco)、享受大西洋陽光" },
     { name: "Wynwood Walls 藝術區", lat: 25.8010, lng: -80.1994, icon: "🎨", region: "miami", color: "#0D9488", tag: "Day 9 潮流街頭藝術", desc: "全球最大戶外街頭塗鴉與當代潮流文創園區" },
     { name: "大沼澤地 Shark Valley", lat: 25.7628, lng: -80.7656, icon: "🐊", region: "miami", color: "#0D9488", tag: "Day 10 國家公園自駕", desc: "自行車生態步道、近距離觀察野生短吻鱷與熱帶鳥類" },
-    { name: "邁阿密國際機場 (MIA)", lat: 25.7959, lng: -80.2870, icon: "🛫", region: "miami", color: "#2563EB", tag: "Day 11 返程起飛", desc: "UA2300 經舊金山返台，圓滿結束美東雙城之旅" }
+    { name: "邁阿密國際機場 (MIA)", lat: 25.7959, lng: -80.2870, icon: "🛫", region: "miami", color: "#2563EB", tag: "Day 12 返程起飛", desc: "UA2300 飛往舊金山過夜轉機，隔日搭 UA871 返台" }
   ];
 
   // 取得每天的預估氣溫標籤
@@ -653,8 +657,12 @@
       return `<span class="day-temp-badge">❄️ 紐約約 -3°C ~ 4°C</span>`;
     } else if (dayNum >= 5 && dayNum <= 7) {
       return `<span class="day-temp-badge">🌤️ 奧蘭多約 11°C ~ 22°C</span>`;
-    } else if (dayNum >= 8) {
+    } else if (dayNum >= 8 && dayNum <= 12) {
       return `<span class="day-temp-badge">🌴 邁阿密約 17°C ~ 25°C</span>`;
+    } else if (dayNum === 13) {
+      return `<span class="day-temp-badge">🌉 舊金山約 9°C ~ 16°C</span>`;
+    } else if (dayNum === 14) {
+      return `<span class="day-temp-badge">🏠 抵達台北</span>`;
     }
     return '';
   }
