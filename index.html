@@ -488,6 +488,33 @@
     </div>
   </div>
 
+  <!-- 住宿規劃與訂房狀態 -->
+  <div class="section-title">
+    <span>🏨 住宿規劃與訂房狀態</span>
+    <span class="status-badge">方案 A：佛州精簡只住 2 間</span>
+  </div>
+  <div class="flight-card">
+    <div class="flight-item">
+      <h4>🗽 紐約（01/27 – 01/31，連住 4 晚）✅ 已訂房</h4>
+      <p><strong>飯店：</strong>Hyatt Regency Times Square（Booking.com 確認）</p>
+      <p><strong>地址：</strong>1605 Broadway, New York, NY 10019</p>
+      <p><strong>優勢：</strong>百老匯核心區，步行 2–7 分鐘即達劇院、BDC 與洛克斐勒中心</p>
+    </div>
+    <div class="flight-item">
+      <h4>🎢 奧蘭多（01/31 – 02/04，連住 4 晚）📝 待訂房</h4>
+      <p><strong>建議：</strong>環球官方平價飯店（Aventura Hotel 或 Cabana Bay）</p>
+      <p><strong>優勢：</strong>連住 4 晚免換宿，享提早 1 小時入園 (Early Park Admission) 與免費接駁車</p>
+    </div>
+    <div class="flight-item" style="border-top: 1px solid var(--card-border); padding-top: 0.8rem;">
+      <h4>🌴 邁阿密（02/04 – 02/07，連住 3 晚）📝 待訂房</h4>
+      <p><strong>規劃：</strong>邁阿密市區飯店連住 3 晚，白天輕鬆自駕抵達免開夜車</p>
+    </div>
+    <div class="flight-item" style="border-top: 1px solid var(--card-border); padding-top: 0.8rem;">
+      <h4>🌉 舊金山（02/07 – 02/08，過夜 1 晚）⚠️ 待訂房</h4>
+      <p><strong>規劃：</strong>SFO 機場周邊含接駁車飯店（航變 17h 26m 過夜轉機）</p>
+    </div>
+  </div>
+
   <!-- 行程區域氣溫與穿著指引 -->
   <div class="section-title">
     <span>🌡️ 行程氣候與預估攝氏氣溫</span>
@@ -565,7 +592,7 @@
       <h3>🗽 紐約市區（曼哈頓與地鐵）</h3>
       <ul>
         <li><strong>街頭行騙防範</strong>：時代廣場與劇院區遇吉祥物布偶拉合照、強塞 CD 或手環，堅決不接、不理並加速走過。</li>
-        <li><strong>夜間散場動線</strong>：百老匯散場（約 22:30）請沿 Broadway / 7th Ave 人潮多的大馬路走，避免走入西側暗巷。</li>
+        <li><strong>夜間散場動線</strong>：百老匯散場（約 22:30）沿 Broadway / 7th Ave 人潮多的大馬路步行即可安全返回 Hyatt Regency Times Square（1605 Broadway），避免走入西側暗巷。</li>
         <li><strong>地鐵安全策略</strong>：候車站在月台中央遠離軌道；夜間搭乘列車長所在的中段車廂，隨時注意隨身財物。</li>
       </ul>
     </div>
@@ -575,15 +602,15 @@
       <ul>
         <li><strong>車內淨空原則</strong>：租車期間座位上切勿留包包、外套、充電線或購物袋，避免遭破窗行竊（Smash and Grab）。</li>
         <li><strong>行李放置時機</strong>：所有行李與大件物品請在抵達目的地前放妥於後車廂，避免在停車場開箱引人側目。</li>
-        <li><strong>樂園安全</strong>：環球官方 Premier 飯店有獨立安檢與門禁，能大幅降低停車與個人財物風險。</li>
+        <li><strong>樂園與住宿安全</strong>：環球官方度假飯店（如 Aventura / Cabana Bay）有完善門禁與官方接駁車；連住 4 晚免換宿大幅降低行李留車風險。</li>
       </ul>
     </div>
 
     <div class="safety-card">
       <h3>🚗 佛州公路自駕 ＆ 邁阿密</h3>
       <ul>
-        <li><strong>分區安全留意</strong>：Wynwood 藝術區入夜後治安轉差，請直接返回飯店；避開西北側（如 Overtown 等）區域。</li>
-        <li><strong>還車與加加油指引</strong>：02/07 為下午 16:37 航班，建議中午 13:30 前往 MIA 機場還車，時間充裕安全。</li>
+        <li><strong>分區安全留意</strong>：Day 9 建議 15:00 左右抵達 Wynwood 藝術區、日落前離開返回飯店；入夜後治安轉差，避開西北側（如 Overtown 等）區域。</li>
+        <li><strong>還車與加油指引</strong>：02/07 為下午 16:37 航班，建議中午 13:30 前往 MIA 機場還車，時間充裕安全。</li>
         <li><strong>行車安全</strong>：市區移動盡量行駛主要幹道（I-95 等），導航若切入偏僻暗巷請保持門窗緊閉上鎖。</li>
       </ul>
     </div>
@@ -628,19 +655,20 @@
   const markers = [];
 
   const mapLocations = [
-    { name: "紐約紐華克機場 (EWR)", lat: 40.6895, lng: -74.1745, icon: "✈️", region: "nyc", color: "#2563EB", tag: "Day 1 抵達紐約", desc: "UA1909 飛抵紐約，前往曼哈頓飯店入住" },
+    { name: "紐約紐華克機場 (EWR)", lat: 40.6895, lng: -74.1745, icon: "✈️", region: "nyc", color: "#2563EB", tag: "Day 1 抵達紐約", desc: "UA1909 飛抵紐約，前往 Hyatt Regency Times Square 入住" },
+    { name: "Hyatt Regency Times Square (紐約住宿)", lat: 40.7604, lng: -73.9849, icon: "🏨", region: "nyc", color: "#7C3AED", tag: "Day 1-5 紐約住宿（已訂房）", desc: "1605 Broadway, NY 10019｜01/27–01/31 連住 4 晚（Booking.com 確認），步行可達百老匯劇院與 BDC" },
     { name: "百老匯劇院區 (Times Square)", lat: 40.7580, lng: -73.9855, icon: "🎭", region: "nyc", color: "#7C3AED", tag: "Day 2-3 音樂劇", desc: "欣賞百老匯精選音樂劇、時代廣場夜景" },
-    { name: "Broadway Dance Center (BDC)", lat: 40.7608, lng: -73.9896, icon: "💃", region: "nyc", color: "#7C3AED", tag: "Day 2 頂尖舞蹈課", desc: "紐約殿堂級舞蹈教室進修體驗" },
+    { name: "Broadway Dance Center (BDC)", lat: 40.7608, lng: -73.9896, icon: "💃", region: "nyc", color: "#7C3AED", tag: "Day 2 頂尖舞蹈課", desc: "紐約殿堂級舞蹈教室進修體驗（從飯店步行約 5 分鐘）" },
     { name: "Steps on Broadway", lat: 40.7801, lng: -73.9806, icon: "🩰", region: "nyc", color: "#7C3AED", tag: "Day 3 上西城舞蹈", desc: "上西城經典專業舞者排練與研習工作坊" },
-    { name: "中央公園 (Central Park)", lat: 40.7851, lng: -73.9683, icon: "🌲", region: "nyc", color: "#7C3AED", tag: "Day 3 曼哈頓漫步", desc: "冬日漫步、眺望曼哈頓天際線與林蔭大道" },
+    { name: "中央公園 (Central Park)", lat: 40.7851, lng: -73.9683, icon: "🌲", region: "nyc", color: "#7C3AED", tag: "Day 2-3 曼哈頓漫步", desc: "冬日漫步、眺望曼哈頓天際線與林蔭大道" },
     { name: "大都會藝術博物館 (The Met)", lat: 40.7794, lng: -73.9632, icon: "🏛️", region: "nyc", color: "#7C3AED", tag: "Day 4 藝術探索", desc: "世界四大博物館之一，豐富常設展品" },
-    { name: "奧蘭多國際機場 (MCO)", lat: 28.4312, lng: -81.3081, icon: "🛬", region: "orlando", color: "#2563EB", tag: "Day 5 抵達佛州", desc: "領取自駕租車，入住環球影城度假飯店" },
-    { name: "甘迺迪太空中心 (KSC / NASA)", lat: 28.5729, lng: -80.6490, icon: "🚀", region: "orlando", color: "#0D9488", tag: "Day 6 太空探索", desc: "參觀亞特蘭提斯號太空梭、土星五號火箭與發射台" },
-    { name: "奧蘭多環球影城度假區", lat: 28.4743, lng: -81.4678, icon: "🎢", region: "orlando", color: "#0D9488", tag: "Day 7 環球影城", desc: "哈利波特魔法世界、冒險島與雙樂園暢玩" },
-    { name: "邁阿密海灘 (South Beach)", lat: 25.7617, lng: -80.1918, icon: "🏖️", region: "miami", color: "#0D9488", tag: "Day 8 海濱度假", desc: "裝飾藝術歷史區 (Art Deco)、享受大西洋陽光" },
-    { name: "Wynwood Walls 藝術區", lat: 25.8010, lng: -80.1994, icon: "🎨", region: "miami", color: "#0D9488", tag: "Day 9 潮流街頭藝術", desc: "全球最大戶外街頭塗鴉與當代潮流文創園區" },
-    { name: "大沼澤地 Shark Valley", lat: 25.7628, lng: -80.7656, icon: "🐊", region: "miami", color: "#0D9488", tag: "Day 10 國家公園自駕", desc: "自行車生態步道、近距離觀察野生短吻鱷與熱帶鳥類" },
-    { name: "邁阿密國際機場 (MIA)", lat: 25.7959, lng: -80.2870, icon: "🛫", region: "miami", color: "#2563EB", tag: "Day 12 返程起飛", desc: "UA2300 飛往舊金山過夜轉機，隔日搭 UA871 返台" }
+    { name: "奧蘭多國際機場 (MCO)", lat: 28.4312, lng: -81.3081, icon: "🛬", region: "orlando", color: "#2563EB", tag: "Day 5 抵達佛州", desc: "領取自駕租車，入住環球官方平價飯店（Aventura / Cabana Bay，連住 4 晚）" },
+    { name: "甘迺迪太空中心 (KSC / NASA)", lat: 28.5729, lng: -80.6490, icon: "🚀", region: "orlando", color: "#0D9488", tag: "Day 6 太空探索", desc: "週一避開人潮參觀亞特蘭提斯號太空梭、土星五號火箭與發射台" },
+    { name: "奧蘭多環球影城度假區", lat: 28.4743, lng: -81.4678, icon: "🎢", region: "orlando", color: "#0D9488", tag: "Day 7-8 環球影城雙園", desc: "Day 7 冒險島樂園 (IOA) ＋ Day 8 影城本園 (USF) 雙日暢玩，續住奧蘭多免趕夜車" },
+    { name: "Wynwood Walls 藝術區", lat: 25.8010, lng: -80.1994, icon: "🎨", region: "miami", color: "#0D9488", tag: "Day 9 南下邁阿密・藝術區", desc: "白天自駕南下邁阿密後逛全球最大戶外街頭塗鴉與文創園區" },
+    { name: "大沼澤地 Shark Valley", lat: 25.7628, lng: -80.7656, icon: "🐊", region: "miami", color: "#0D9488", tag: "Day 10 國家公園自駕", desc: "乾季自行車生態步道、近距離觀察野生短吻鱷與草上飛風扇船" },
+    { name: "邁阿密海灘 (South Beach)", lat: 25.7617, lng: -80.1918, icon: "🏖️", region: "miami", color: "#0D9488", tag: "Day 11 海濱度假", desc: "裝飾藝術歷史區 (Art Deco)、享受大西洋陽光與小哈瓦那古巴美食" },
+    { name: "邁阿密國際機場 (MIA)", lat: 25.7959, lng: -80.2870, icon: "🛫", region: "miami", color: "#2563EB", tag: "Day 12 返程起飛", desc: "13:30 還車，搭 UA2300 飛往舊金山過夜轉機，隔日搭 UA871 返台" }
   ];
 
   // 取得每天的預估氣溫標籤
@@ -655,9 +683,9 @@
 
     if (dayNum >= 1 && dayNum <= 4) {
       return `<span class="day-temp-badge">❄️ 紐約約 -3°C ~ 4°C</span>`;
-    } else if (dayNum >= 5 && dayNum <= 7) {
+    } else if (dayNum >= 5 && dayNum <= 8) {
       return `<span class="day-temp-badge">🌤️ 奧蘭多約 11°C ~ 22°C</span>`;
-    } else if (dayNum >= 8 && dayNum <= 12) {
+    } else if (dayNum >= 9 && dayNum <= 12) {
       return `<span class="day-temp-badge">🌴 邁阿密約 17°C ~ 25°C</span>`;
     } else if (dayNum === 13) {
       return `<span class="day-temp-badge">🌉 舊金山約 9°C ~ 16°C</span>`;
