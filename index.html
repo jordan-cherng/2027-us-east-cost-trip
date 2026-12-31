@@ -542,6 +542,26 @@
     </div>
   </div>
 
+  <!-- 重點餐廳訂位資訊 -->
+  <div class="section-title">
+    <span>🥩 重點餐廳訂位資訊</span>
+    <span class="status-badge">✅ Resy 已確認｜務必準備現金</span>
+  </div>
+  <div class="flight-card">
+    <div class="flight-item">
+      <h4>🗽 Peter Luger Steak House（布魯克林本店）✅ 已訂位</h4>
+      <p><strong>時間／人數：</strong>2027/01/30 (六) 12:45 午餐｜4 位（Dining Room，Resy 訂位）</p>
+      <p><strong>地址／電話：</strong>178 Broadway, Brooklyn, NY 11211（Between Driggs &amp; Bedford Ave）｜+1-718-387-7400</p>
+      <p><strong>交通建議：</strong>搭地鐵 J/M/Z 線至 Marcy Ave 站步行約 5 分鐘；餐後搭 J/Z 線往南約 15 分鐘直達下曼哈頓</p>
+    </div>
+    <div class="flight-item">
+      <h4>💳 付款、準時與取消規定（必讀）</h4>
+      <p style="color: #C53030;"><strong>⚠️ 不收信用卡：</strong>僅接受<strong>美元現金</strong>、美國銀行 Debit 卡、Peter Luger Card 或美國支票（含證件），務必提前領足美元現金。</p>
+      <p><strong>準時與取消：</strong>全員須準時抵達（訂位最多保留 15 分鐘）；<strong>01/29 12:45 前</strong>可免費取消，逾時收取 $30+稅～$40/人取消費。</p>
+      <p><strong>午餐限定：</strong>招牌 Luger Burger ＆ Steak Sandwich 每日供應至 15:45。</p>
+    </div>
+  </div>
+
   <!-- 行程區域氣溫與穿著指引 -->
   <div class="section-title">
     <span>🌡️ 行程氣候與預估攝氏氣溫</span>
@@ -688,7 +708,8 @@
     { name: "Broadway Dance Center (BDC)", lat: 40.7608, lng: -73.9896, icon: "💃", region: "nyc", color: "#7C3AED", tag: "Day 2 頂尖舞蹈課", desc: "紐約殿堂級舞蹈教室進修體驗（從飯店步行約 5 分鐘）" },
     { name: "Steps on Broadway", lat: 40.7801, lng: -73.9806, icon: "🩰", region: "nyc", color: "#7C3AED", tag: "Day 3 上西城舞蹈", desc: "上西城經典專業舞者排練與研習工作坊" },
     { name: "中央公園 (Central Park)", lat: 40.7851, lng: -73.9683, icon: "🌲", region: "nyc", color: "#7C3AED", tag: "Day 2-3 曼哈頓漫步", desc: "冬日漫步、眺望曼哈頓天際線與林蔭大道" },
-    { name: "大都會藝術博物館 (The Met)", lat: 40.7794, lng: -73.9632, icon: "🏛️", region: "nyc", color: "#7C3AED", tag: "Day 4 藝術探索", desc: "世界四大博物館之一，豐富常設展品" },
+    { name: "大都會藝術博物館 (The Met)", lat: 40.7794, lng: -73.9632, icon: "🏛️", region: "nyc", color: "#7C3AED", tag: "Day 4 上午藝術探索", desc: "世界四大博物館之一，豐富常設展品（11:45–12:00 動身前往布魯克林用餐）" },
+    { name: "Peter Luger Steak House (布魯克林本店)", lat: 40.7099, lng: -73.9625, icon: "🥩", region: "nyc", color: "#7C3AED", tag: "Day 4 午餐 12:45（已訂位）", desc: "178 Broadway, Brooklyn｜4 位 Dining Room (Resy 確認)。⚠️ 不收信用卡，僅收現金／美卡；保留 15 分鐘；午餐限定漢堡供應至 15:45" },
     { name: "奧蘭多國際機場 (MCO)", lat: 28.4312, lng: -81.3081, icon: "🛬", region: "orlando", color: "#2563EB", tag: "Day 5 抵達佛州・Avis 取車", desc: "14:00 於 Terminal A/B Level 1 領取 Avis 租車（Jeep Grand Cherokee L 7人座，#33869870TW6），前往 Universal's Aventura Hotel 連住 4 晚" },
     { name: "Universal's Aventura Hotel (奧蘭多住宿)", lat: 28.4623, lng: -81.4712, icon: "🏨", region: "orlando", color: "#0D9488", tag: "Day 5-9 奧蘭多住宿（已訂房）", desc: "6725 Adventure Way, Orlando｜01/31–02/04 連住 4 晚（Booking.com #5223149267），含提早 1 小時入園" },
     { name: "甘迺迪太空中心 (KSC / NASA)", lat: 28.5729, lng: -80.6490, icon: "🚀", region: "orlando", color: "#0D9488", tag: "Day 6 太空探索", desc: "週一避開人潮參觀亞特蘭提斯號太空梭、土星五號火箭與發射台" },
@@ -821,7 +842,7 @@
       );
       map.fitBounds(bounds);
     } else if (region === 'nyc') {
-      map.panTo({ lat: 40.7580, lng: -73.9855 });
+      map.panTo({ lat: 40.7480, lng: -73.9780 });
       map.setZoom(12);
     } else if (region === 'orlando') {
       map.panTo({ lat: 28.48, lng: -81.0 });
@@ -838,6 +859,7 @@
 
   function getTag(text) {
     if (!text) return '';
+    if (text.includes('Peter Luger') || text.includes('牛排')) return '<span class="tag-special">經典牛排</span>';
     if (text.includes('舞蹈') || text.includes('BDC') || text.includes('Steps')) return '<span class="tag-special">舞蹈課</span>';
     if (text.includes('百老匯') || text.includes('音樂劇')) return '<span class="tag-special">百老匯</span>';
     if (text.includes('NASA') || text.includes('太空')) return '<span class="tag-special">NASA</span>';
